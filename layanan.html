@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Lensa Kita - penyewaan kamera, lensa, dan perlengkapan fotografi harian, proyek, dan acara di Yogyakarta.">
+  <title>Booking Online | Lensa Kita</title>
+  <link rel="icon" href="assets/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg fixed-top lk-nav" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="index.html">
+      <img src="assets/img/logo.svg" alt="Logo Lensa Kita" class="brand-logo">
+      <span class="brand-name">Lensa<span>Kita</span></span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Buka menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link " href="index.html">Home</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle active" href="layanan.html" id="menuLayanan" role="button" data-bs-toggle="dropdown" aria-expanded="false">Layanan</a>
+          <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="menuLayanan">
+            <li><a class="dropdown-item" href="layanan.html#proyek"><i class="fa-solid fa-clapperboard me-2"></i>Pemesanan Proyek/Acara</a></li>
+            <li><a class="dropdown-item" href="layanan.html#booking"><i class="fa-solid fa-cart-shopping me-2"></i>Booking Online</a></li>
+            <li><a class="dropdown-item" href="layanan.html#paket"><i class="fa-solid fa-gift me-2"></i>Paket Sewa Event &amp; Pernikahan</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a class="nav-link " href="katalog.html">Katalog Alat</a></li>
+        <li class="nav-item"><a class="nav-link " href="keranjang.html"><i class="fa-solid fa-cart-shopping me-1"></i>Keranjang<span class="cart-count" data-cart-count>0</span></a></li>
+        <li class="nav-item"><a class="nav-link " href="riwayat.html">Riwayat</a></li>
+        <li class="nav-item ms-lg-3 mt-2 mt-lg-0"><a class="btn btn-lk btn-sm" href="layanan.html#booking">Sewa Sekarang</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<section class="page-hero">
+  <div class="container reveal">
+    <span class="eyebrow">Booking Online</span>
+    <h1>Pilih <span class="gradient-text">Alat Sewa</span></h1>
+    <p>Tentukan tanggal dan durasi, lihat unit yang tersedia, lalu tambahkan ke keranjang. Jumlah yang bisa dipilih selalu sesuai sisa unit.</p>
+  </div>
+</section>
+
+<section class="section pt-0" id="booking">
+  <div class="container">
+    <div class="booking-panel reveal mb-4">
+      <div class="panel-step">
+        <span class="step-no">1</span>
+        <div><h2>Tanggal &amp; Durasi Sewa</h2><p>Tentukan kapan alat mulai dipakai dan berapa lama.</p></div>
+      </div>
+      <div class="row g-3 align-items-end">
+        <div class="col-md-6">
+          <label class="form-label" for="tglMulai">Tanggal mulai</label>
+          <input class="form-control" type="date" id="tglMulai">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Durasi sewa</label>
+          <div class="stepper big">
+            <button type="button" id="durMinus" aria-label="Kurangi durasi">−</button>
+            <span id="durNilai">1 hari</span>
+            <button type="button" id="durPlus" aria-label="Tambah durasi">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="periode-box mt-4" data-periode></div>
+    </div>
+
+    <div class="booking-panel reveal">
+      <div class="panel-step">
+        <span class="step-no">2</span>
+        <div><h2>Ketersediaan &amp; Pilih Alat</h2><p>Sisa unit diperbarui otomatis setiap ada pesanan baru.</p></div>
+      </div>
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <button class="filter-btn active" data-kat="Semua">Semua</button>
+        <button class="filter-btn" data-kat="Kamera">Kamera</button>
+        <button class="filter-btn" data-kat="Lensa">Lensa</button>
+        <button class="filter-btn" data-kat="Lighting">Lighting</button>
+        <button class="filter-btn" data-kat="Audio">Audio</button>
+        <button class="filter-btn" data-kat="Aksesori">Aksesori</button>
+      </div>
+      <div class="status-line" id="statusCek">Pilih tanggal mulai untuk melihat ketersediaan unit.</div>
+      <div class="alat-grid" id="alatGrid"></div>
+      <div class="text-center mt-4">
+        <a class="btn btn-outline-lk" href="keranjang.html">Lihat Keranjang <span class="cart-count" data-cart-count>0</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="paket">
+  <div class="container">
+    <div class="section-title reveal">
+      <h2>Paket Sewa <span class="gradient-text">Event &amp; Pernikahan</span></h2>
+      <p>Paket siap pakai dengan harga lebih hemat. Isi paket langsung masuk ke keranjang dan tetap mengikuti sisa unit.</p>
+    </div>
+    <div class="row g-4" id="paketGrid"></div>
+  </div>
+</section>
+
+<section class="section section-alt" id="proyek">
+  <div class="container">
+    <div class="section-title reveal">
+      <h2>Pemesanan <span class="gradient-text">Proyek/Acara</span></h2>
+      <p>Untuk paket produksi, sewa studio, atau kebutuhan acara khusus. Alat boleh dipilih lebih dulu lalu diajukan lewat keranjang.</p>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-7 reveal">
+        <div class="feature text-center">
+          <div class="feature-icon mx-auto"><i class="fa-solid fa-clapperboard"></i></div>
+          <h3>Ajukan Proyek atau Acara</h3>
+          <p class="mb-3">Tim kami akan menghubungi Anda untuk konfirmasi kebutuhan dan ketersediaan.</p>
+          <a class="btn btn-lk" href="keranjang.html?jenis=proyek">Ajukan Sekarang</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="denda">
+  <div class="container">
+    <div class="section-title reveal">
+      <h2>Kebijakan <span class="gradient-text">Denda Keterlambatan</span></h2>
+      <p>Denda dihitung per hari keterlambatan pengembalian alat.</p>
+    </div>
+    <div class="row g-4 align-items-stretch">
+      <div class="col-lg-6 reveal">
+        <div class="feature h-100">
+          <div class="feature-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+          <h3>Aturan Denda</h3>
+          <ul class="spec-list mt-2">
+            <li>Keterlambatan dihitung mulai hari setelah tanggal selesai.</li>
+            <li>Denda = hari terlambat × jumlah unit × tarif per hari.</li>
+            <li>Contoh: telat 1 hari, Sony A7 III (Rp250.000/hari), denda Rp250.000.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-lg-6 reveal">
+        <div class="booking-panel h-100">
+          <h3 class="h6 mb-3"><i class="fa-solid fa-calculator me-2 text-warning"></i>Hitung Estimasi Denda</h3>
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="form-label" for="dAlat">Alat</label>
+              <select class="form-select" id="dAlat"></select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Jumlah unit</label>
+              <div class="stepper big"><button type="button" id="dJmlMinus">−</button><span id="dJmlNilai">1</span><button type="button" id="dJmlPlus">+</button></div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Hari terlambat</label>
+              <div class="stepper big"><button type="button" id="dHariMinus">−</button><span id="dHariNilai">1</span><button type="button" id="dHariPlus">+</button></div>
+            </div>
+            <div class="col-12"><div class="estimate"><div class="note mb-1">Estimasi denda</div><div class="amount" id="dHasil">Rp0</div><div class="note mt-1" id="dRumus"></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="lk-footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="d-flex align-items-center mb-3">
+          <img src="assets/img/logo.svg" alt="" width="40" height="40">
+          <span class="brand-name ms-2" style="margin:0">Lensa<span>Kita</span></span>
+        </div>
+        <p>Penyewaan kamera, lensa, dan perlengkapan fotografi untuk kebutuhan harian, proyek, dan acara.</p>
+        <div class="social">
+          <a href="https://instagram.com/lensakita" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://wa.me/6282257273007" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="https://tiktok.com/@lensakita" target="_blank" rel="noopener" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="https://facebook.com/lensakita" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <h4>Alamat &amp; Jam Buka</h4>
+        <ul>
+          <li><i class="fa-solid fa-location-dot me-2 text-warning"></i>Kaliurang St No. Km. 14,5, Krawitan, Umbulmartani, Ngemplak, Sleman, DI Yogyakarta 55584</li>
+          <li><i class="fa-solid fa-clock me-2 text-warning"></i>Senin–Sabtu 09.00–18.00 WIB</li>
+          <li><i class="fa-solid fa-calendar-day me-2 text-warning"></i>Minggu 10.00–15.00 WIB</li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <h4>Kontak</h4>
+        <ul>
+          <li><i class="fa-solid fa-phone me-2 text-warning"></i><a href="tel:+6282257273007">0822-5727-3007</a></li>
+          <li><i class="fa-solid fa-envelope me-2 text-warning"></i><a href="mailto:25611025@students.uii.ac.id">25611025@students.uii.ac.id</a></li>
+          <li><i class="fa-brands fa-instagram me-2 text-warning"></i><a href="https://instagram.com/lensakita" target="_blank" rel="noopener">@lensakita</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">&copy; <span data-year></span> Lensa Kita. Seluruh hak dilindungi.</div>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
